@@ -10,3 +10,4 @@ REDESIGN/prototype-v3/
 **/*.md
 dist/
 .release-manifest.json
+exom-base-pdfs/

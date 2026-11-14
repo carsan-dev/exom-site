@@ -12,3 +12,6 @@
 /.vercel/
 /.env
 /.env.*
+
+# Paid product PDFs, their generator and client deliveries: never publish.
+/exom-base-pdfs/
