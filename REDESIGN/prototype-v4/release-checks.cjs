@@ -174,10 +174,10 @@ async function check() {
   const poster = '/' + optimized['assets/history-present/pose.webp'].file;
   assert.ok(historyHtml.includes(`<link rel="preload" href="${poster}" as="image" fetchpriority="high">`));
   assert.ok(historyHtml.includes(`poster="${poster}"`), 'Preload and video reuse the same optimized image');
-  assert.equal((output.get('sitemap.xml').toString().match(/<loc>/g) || []).length, 7);
+  assert.equal((output.get('sitemap.xml').toString().match(/<loc>/g) || []).length, 8);
   assert.deepEqual([...output.get('sitemap.xml').toString().matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]), Object.values(pages).map(([route]) => origin + route), 'Sitemap contains every canonical public route exactly once');
   assert.ok(output.get('robots.txt').toString().includes(origin + '/sitemap.xml'));
-  console.log('PASS: seven public routes, assets/anchors, canonical www URLs, sitemap/robots, security headers, approved copy and source isolation.');
+  console.log('PASS: eight public routes, assets/anchors, canonical www URLs, sitemap/robots, security headers, approved copy and source isolation.');
 
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'exom-release-check-'));
   try {

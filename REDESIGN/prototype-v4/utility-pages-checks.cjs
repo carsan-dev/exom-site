@@ -6,18 +6,18 @@ const { createServer } = require('./serve.cjs');
 const read = file => fs.readFileSync(path.join(__dirname, file), 'utf8');
 const text = html => html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 const utilityPages = ['support', 'privacy', 'eliminar-datos', 'aviso-legal'];
-const pages = ['index', 'historia', 'app', ...utilityPages];
+const pages = ['index', 'historia', 'app', 'planes', ...utilityPages];
 const footerLinks = ['support.html', 'privacy.html', 'eliminar-datos.html', 'aviso-legal.html'];
-const mainLinks = ['index.html#metodo', 'historia.html', 'app.html', 'index.html#solicitud'];
+const mainLinks = ['index.html#metodo', 'historia.html', 'app.html', 'planes.html', 'index.html#solicitud'];
 const hrefs = html => [...html.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
 
 async function check() {
   for (const page of pages) {
     const html = read(page + '.html');
-    assert.deepEqual(hrefs(html.match(/<nav id="navigation"[\s\S]*?<\/nav>/)[0]), mainLinks, 'Main navigation stays unchanged');
+    assert.deepEqual(hrefs(html.match(/<nav id="navigation"[\s\S]*?<\/nav>/)[0]), mainLinks, 'Main navigation exposes the same destinations');
     const footer = html.match(/<footer>[\s\S]*?<\/footer>/)[0];
     const nav = footer.match(/<nav class="footer-links"[\s\S]*?<\/nav>/)[0];
-    assert.deepEqual(hrefs(nav), footerLinks, 'All six pages expose the same utility destinations');
+    assert.deepEqual(hrefs(nav), footerLinks, 'All pages expose the same utility destinations');
     assert.ok(!html.includes('fuera de esta demostración.'), 'No stale exclusion notice');
     if (utilityPages.includes(page)) assert.ok(nav.includes(`href="${page}.html" aria-current="page"`));
   }
@@ -105,7 +105,7 @@ async function check() {
       assert.equal((await fetch(base + file, { method: 'POST' })).status, 405);
     }
   } finally { await new Promise(resolve => server.close(resolve)); }
-  console.log('PASS: utility content parity, seven-page navigation, declared legal identity and remaining notices, local links, menu fallback, isolation, LF and HTTP.');
+  console.log('PASS: utility content parity, eight-page navigation, declared legal identity and remaining notices, local links, menu fallback, isolation, LF and HTTP.');
 }
 module.exports = check;
 if (require.main === module) check().catch(error => { console.error(error); process.exitCode = 1; });

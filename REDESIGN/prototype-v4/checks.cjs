@@ -6,6 +6,7 @@ const { clamp, filmState, sequenceFrame, filmProgress, sequenceCounts, sceneSpec
 const { createServer, resolveFile } = require('./serve.cjs');
 require('./welcome-checks.cjs');
 require('./navigation-checks.cjs');
+require('./plans-checks.cjs');
 require('./coach-copy-checks.cjs');
 require('./story-checks.cjs');
 require('./strategy-checks.cjs');
@@ -471,7 +472,8 @@ async function check() {
   await require('./gallery-video-checks.cjs')();
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|document\.cookie|WebSocket/.test(app));
   assert.ok(html.includes("connect-src 'self'; form-action 'self'"));
-  assert.ok(html.includes('1.150 €') && html.includes('1.200 €') && html.includes('2.100 €') && html.includes('525 €'));
+  const plans = fs.readFileSync(path.join(__dirname, 'planes.html'), 'utf8');
+  assert.ok(plans.includes('1.150 €') && plans.includes('1.200 €') && plans.includes('2.100 €') && plans.includes('525 €'));
   for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (match[1].startsWith('#')) {
       assert.ok(html.includes(`id="${match[1].slice(1)}"`), `Missing anchor: ${match[1]}`);

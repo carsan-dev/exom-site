@@ -16,6 +16,7 @@ Routes:
 
 - `/`
 - `/app/`
+- `/planes/`
 - `/historia/`
 - `/privacy/`
 - `/support/`

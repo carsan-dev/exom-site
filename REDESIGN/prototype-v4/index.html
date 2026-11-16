@@ -9,6 +9,7 @@
   <title>EXOM V4 — Tu cambio. Con mi método.</title>
   <link rel="preload" href="assets/barlow-condensed-800.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="plans.css">
   <script defer src="home-viewport.js"></script>
   <script defer src="navigation.js"></script>
   <script defer src="form-rules.js"></script>
@@ -32,7 +33,7 @@
   <div class="preview-notice">Prototipo V4 · Formulario local · Sin correos reales</div>
   <header class="header">
     <a href="#inicio" class="wordmark brand-lockup" aria-label="EXOM, inicio"><img class="brand-symbol" src="assets/exom-balance.svg" width="120" height="112" alt=""><span class="brand-lettering" aria-hidden="true">E<span>X</span>OM</span></a>
-    <nav id="navigation" aria-label="Navegación principal"><a href="index.html#metodo" aria-current="page">El método</a><a href="historia.html">Mi historia</a><a href="app.html">La app</a><a href="index.html#solicitud" class="nav-cta">Empezar <span aria-hidden="true">↗</span></a></nav>
+    <nav id="navigation" aria-label="Navegación principal"><a href="index.html#metodo" aria-current="page">El método</a><a href="historia.html">Mi historia</a><a href="app.html">La app</a><a href="planes.html">Planes</a><a href="index.html#solicitud" class="nav-cta">Empezar <span aria-hidden="true">↗</span></a></nav>
     <div class="header-actions"><button id="motion-toggle" class="text-button" type="button" aria-pressed="false">Pausar efectos</button><button id="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Abrir menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button></div>
   </header>
   <main id="contenido">
@@ -193,20 +194,36 @@
       </div>
     </section>
 
+    <section class="section plans-home" id="planes" aria-labelledby="plans-title">
+      <span class="plans-home-rule" aria-hidden="true"></span>
+      <div class="plans-home-heading"><p class="plans-kicker">El acompañamiento EXOM</p><h2 id="plans-title">Tu objetivo.<br><em>Conmigo a tu lado.</em></h2><p>Entrenamiento y nutrición coordinados, con seguimiento personal para avanzar hacia tu objetivo.</p><a class="text-link" href="planes.html#comparativa">Comparar planes</a></div>
+      <div class="plans-home-grid">
+        <article class="plans-summary plans-summary-primary"><span class="plans-summary-curtain" aria-hidden="true"></span>
+          <div class="plans-summary-copy"><p class="plans-kicker">Personalizado completo</p><h3>Entrenamiento<br><em>y nutrición.</em></h3></div>
+          <div class="plans-summary-price"><div class="plans-price"><strong>600 €</strong><span>/ 3 meses</span></div><p>También a 6 meses y 1 año.</p></div>
+          <p class="plans-summary-description">Un plan para ti, ajustes según tu evolución y contacto directo conmigo.</p>
+          <ul class="plans-home-includes"><li>Plan a medida</li><li>Acceso a la app</li><li>Llamada quincenal</li></ul>
+          <div class="plans-summary-actions"><a class="button" href="planes.html#personalizado">Ver el acompañamiento completo</a><a class="plans-individual-link" href="planes.html#individuales">¿Solo entrenamiento o nutrición?</a></div>
+        </article>
+        <article class="plans-summary"><span class="plans-summary-curtain" aria-hidden="true"></span>
+          <div class="plans-summary-copy"><h3>EXOM Base</h3><p>Programas de entrenamiento con pautas de progresión y guías educativas de nutrición en PDF. A tu ritmo.</p></div>
+          <div class="plans-summary-price"><div class="plans-price"><span>Desde</span><strong>19,90 €</strong><span>/ mes</span></div><a class="text-link" href="planes.html#base">Descubre EXOM Base</a></div>
+        </article>
+        <div class="plans-home-footer"><p>Todos los precios incluyen IVA.</p></div>
+      </div>
+    </section>
+
     <section class="section faq" id="dudas" aria-labelledby="faq-title">
       <div class="faq-heading"><h2 id="faq-title">Dudas antes<br><em>de empezar.</em></h2><p>Lo importante, claro.<br>Sin letra pequeña en la conversación.</p><a class="text-link" href="#solicitud">Cuéntame tu situación <span aria-hidden="true">↗</span></a></div>
       <div class="faq-list">
-        <details open><summary>¿Cuánto cuesta EXOM y qué incluye?<span class="disclosure-icon" aria-hidden="true"></span></summary><div class="faq-answer">
-          <!-- Programa mensual en PDF oculto temporalmente hasta definir la oferta.
-          <h3>Programa mensual en PDF — 19,90 €/mes</h3><p>Incluye planificación de entrenamiento con series, repeticiones, descansos y esfuerzo indicado para cada ejercicio; sistema de progresión, guía técnica, registro de entrenamientos y guía básica de nutrición. Cada mes recibirás un nuevo bloque para seguir avanzando.</p>
-          -->
-          <h3>Acompañamiento personalizado</h3><p>Preparo tu entrenamiento y nutrición, adaptados a ti. Tienes acceso a la app, seguimiento continuo y contacto directo conmigo, con llamadas cada dos semanas. El contacto no implica respuesta inmediata.</p>
-          <ul class="prices"><li><strong>3 meses</strong><span>600 €.</span></li><li><strong>6 meses</strong><span>1.150 € en un pago, o 1.200 € fraccionados: dos cuotas de 600 € —primer y tercer mes— o tres cuotas mensuales de 400 €.</span></li><li><strong>1 año</strong><span>2.000 € en un pago, o 2.100 € fraccionados: dos cuotas de 1.050 € —primer y tercer mes— o cuatro cuotas mensuales de 525 €.</span></li></ul><p class="vat">Todos los precios incluyen IVA.</p>
-        </div></details>
+        <details open><summary>¿Cómo funciona el seguimiento online y el contacto contigo?<span class="disclosure-icon" aria-hidden="true"></span></summary><div class="faq-answer"><p>En el acompañamiento personalizado tendrás acceso a la app para consultar tu planificación y llevar el registro de tu progreso, además de contacto directo conmigo para compartir dudas y cómo te está yendo.</p><p>Cada dos semanas tendremos una llamada para revisar tu evolución y los ajustes que necesite tu plan.</p><p>El seguimiento es continuo, pero no implica respuesta inmediata.</p></div></details>
         <details><summary>¿Puedo empezar si llevo tiempo sin entrenar o me cuesta ser constante?<span class="disclosure-icon" aria-hidden="true"></span></summary><div class="faq-answer"><p>Sí. No necesitas llegar en forma ni tener una rutina perfecta para empezar.</p><p>En el acompañamiento personalizado parto de tu nivel, tu situación y el tiempo que tienes disponible. El objetivo es construir una rutina que puedas mantener, avanzar paso a paso y recuperar la constancia sin obsesionarte.</p></div></details>
         <details><summary>¿Necesito ir al gimnasio o puedo entrenar en casa?<span class="disclosure-icon" aria-hidden="true"></span></summary><div class="faq-answer"><p>Puedes entrenar tanto en casa como en el gimnasio. En el acompañamiento personalizado adapto tu planificación al lugar donde entrenas, al material disponible y a tus objetivos.</p><p>No necesitas tener acceso a un gimnasio para empezar.</p></div></details>
         <details><summary>¿Cómo se adapta el entrenamiento y la alimentación a mis horarios?<span class="disclosure-icon" aria-hidden="true"></span></summary><div class="faq-answer"><p>En el acompañamiento personalizado tengo en cuenta tus horarios, tu rutina y el tiempo que puedes dedicar al entrenamiento para organizar un plan realista. La alimentación también se adapta a tu día a día.</p><p>La idea no es que organices toda tu vida alrededor de un plan, sino que tengas una estructura que puedas mantener.</p></div></details>
-        <details><summary>¿Cómo funciona el seguimiento online y el contacto contigo?<span class="disclosure-icon" aria-hidden="true"></span></summary><div class="faq-answer"><p>En el acompañamiento personalizado tendrás acceso a la app para consultar tu planificación y llevar el registro de tu progreso, además de contacto directo conmigo para compartir dudas y cómo te está yendo.</p><p>Cada dos semanas tendremos una llamada para revisar tu evolución y los ajustes que necesite tu plan.</p><p>El seguimiento es continuo, pero no implica respuesta inmediata.</p></div></details>
+        <details><summary>¿Cuánto cuesta EXOM y qué incluye?<span class="disclosure-icon" aria-hidden="true"></span></summary><div class="faq-answer">
+          <p>El acompañamiento completo combina entrenamiento y nutrición personalizados, seguimiento y contacto directo conmigo: 600 € por 3 meses. También puedes contratar una sola área o elegir EXOM Base para trabajar con autonomía.</p>
+          <a class="text-link" href="planes.html">Ver precios y qué incluye cada plan</a>
+        </div></details>
       </div>
     </section>
 

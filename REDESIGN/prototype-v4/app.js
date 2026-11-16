@@ -10,6 +10,7 @@ let motionContext;
 let revealFontsReady = false;
 const revealedHeadings = new WeakSet();
 const revealedQualifications = new WeakSet();
+const revealedPlans = new WeakSet();
 let headingSplits = [];
 let heroIntroduced = false;
 let strategyTimeline;
@@ -175,6 +176,35 @@ async function prepareTextAfterFonts() {
   window.ScrollTrigger?.refresh();
 }
 
+function setupPlansMotion() {
+  const section = document.querySelector('.plans-home');
+  const copy = section.querySelector('.plans-home-heading > p:not(.plans-kicker)');
+  const cards = [...section.querySelectorAll('.plans-summary')];
+  gsap.from(section.querySelector('.plans-home-rule'), {
+    scaleX: 0, ease: 'none',
+    scrollTrigger: { trigger: section, start: 'top 90%', end: 'top 60%', scrub: .3 }
+  });
+  if (!revealedPlans.has(copy) && copy.getBoundingClientRect().bottom > 0) {
+    gsap.from(copy, {
+      y: 18, opacity: 0, duration: .7, ease: 'power3.out', clearProps: 'transform,opacity',
+      scrollTrigger: { trigger: copy, start: 'top 92%', once: true },
+      onComplete: () => revealedPlans.add(copy)
+    });
+  }
+  cards.forEach(card => {
+    if (revealedPlans.has(card) || card.getBoundingClientRect().bottom <= 0) return;
+    const curtain = card.querySelector('.plans-summary-curtain');
+    const content = [...card.children].filter(child => child !== curtain);
+    // Reveal the surface first, then settle its content; the price never counts or morphs.
+    gsap.timeline({
+      scrollTrigger: { trigger: card, start: 'top 91%', once: true },
+      onComplete: () => revealedPlans.add(card)
+    })
+      .fromTo(curtain, { scaleY: 1 }, { scaleY: 0, duration: .85, ease: 'power4.inOut' }, 0)
+      .from(content, { y: 24, duration: .9, stagger: .035, ease: 'power3.out', clearProps: 'transform' }, .08);
+  });
+}
+
 function setupFormationMotion() {
   document.querySelectorAll('.qualification-group').forEach(group => {
     if (revealedQualifications.has(group) || group.getBoundingClientRect().bottom <= 0) return;
@@ -280,6 +310,7 @@ function configureMotion() {
   motionContext = gsap.context(() => {
     setupHeadingReveals();
     setupFormationMotion();
+    setupPlansMotion();
     gsap.from('.pose-panel', {
       x: index => (index - 1) * 65, y: index => index === 1 ? 110 : 60,
       rotation: index => (index - 1) * 12, opacity: 0,

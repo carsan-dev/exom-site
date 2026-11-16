@@ -9,6 +9,7 @@ const pages = {
   'index.html': ['/', 'EXOM — Tu cambio. Con mi método.'],
   'historia.html': ['/historia/', 'Mi historia — Moisés Sánchez · EXOM'],
   'app.html': ['/app/', 'La app — EXOM'],
+  'planes.html': ['/planes/', 'Planes y precios · EXOM'],
   'privacy.html': ['/privacy/', 'Política de privacidad — EXOM'],
   'support.html': ['/support/', 'Ayuda — EXOM'],
   'eliminar-datos.html': ['/eliminar-datos/', 'Eliminar datos — EXOM'],
