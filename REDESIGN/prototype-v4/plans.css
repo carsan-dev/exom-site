@@ -19,18 +19,15 @@
 .plans-family-heading{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;margin-bottom:28px}
 .plans-family-heading h3{font-size:clamp(32px,3.4vw,48px);max-width:20ch}
 .plans-family-heading p{color:var(--muted);max-width:53ch;font-size:15px}
-.plans-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.plans-option{display:flex;flex-direction:column;min-width:0;background:var(--panel);border:1px solid var(--rule);padding:30px 26px}
+.plans-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"training complete nutrition";gap:20px}
+.plans-option{display:flex;flex-direction:column;min-width:0;background:var(--panel);border:1px solid var(--rule);padding:30px 26px;scroll-margin-top:16px}
+.plans-option[data-plan$="-training"]{grid-area:training}
+.plans-option[data-plan$="-nutrition"]{grid-area:nutrition}
+.plans-option[data-plan$="-complete"]{grid-area:complete}
 .plans-option,.plans-summary{position:relative;overflow:clip}
 .plans-option-curtain,.plans-summary-curtain{position:absolute;inset:-2px;z-index:2;background:var(--bg);pointer-events:none;transform:scaleY(0);transform-origin:bottom}
-.plans-option-complete{border-top:3px solid var(--lime);padding-top:28px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px 48px;align-items:center}
-.plans-complete-copy .plans-features{margin-bottom:0}
-.plans-complete-action .plans-price{margin-top:0}
-.plans-complete-action .button{width:100%;justify-content:center;text-align:center}
-.plans-individuals{margin-top:42px;padding-top:28px;border-top:1px solid var(--rule);scroll-margin-top:16px}
-.plans-individuals>h4{font:600 19px/1.4 DM,Arial,sans-serif;text-transform:none}
-.plans-individuals>p{color:var(--muted);font-size:14px;margin:12px 0 24px;max-width:65ch}
-.plans-individual-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+.plans-option-featured{border-color:color-mix(in srgb,var(--lime) 65%,var(--rule));background:color-mix(in srgb,var(--lime) 4%,var(--panel));box-shadow:inset 0 3px 0 var(--lime)}
+.plans-option-featured h4{color:var(--lime)}
 .plans-option h4{font-size:clamp(30px,3vw,42px);min-height:2em}
 .plans-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:22px 0 12px;font-variant-numeric:tabular-nums}
 .plans-price strong{font:800 clamp(44px,4.5vw,62px)/1 Barlow,'Arial Narrow',sans-serif;letter-spacing:-.025em}
@@ -43,7 +40,7 @@
 .plans-features{list-style:none;padding:20px 0 0;margin:0 0 26px;display:grid;gap:12px;border-top:1px solid var(--rule);font-size:14px}
 .plans-features li{display:flex;gap:10px;align-items:flex-start}
 .plans-features li::before{content:'✓';color:var(--lime);flex-shrink:0}
-.plans-option .button{margin-top:auto;min-height:48px;padding:12px 16px;font-size:14px;gap:14px}
+.plans-option .button{margin-top:auto;min-height:48px;padding:12px 16px;font-size:14px;gap:14px;justify-content:center;text-align:center}
 .plans-option .plans-secondary{background:transparent;border-color:var(--rule);color:var(--ink)}
 .plans-option .plans-secondary:hover{background:var(--ink);color:var(--bg)}
 .plans-note{font-size:13px;color:var(--muted);margin-top:20px;line-height:1.7}
@@ -122,8 +119,8 @@
  }
  body[data-motion="on"] .faq-list .disclosure-icon:after{transition:transform .3s cubic-bezier(.22,1,.36,1)}
 }
-@media(max-width:1100px) and (min-width:761px){.plans-options{gap:14px}.plans-option{padding:25px 18px}.plans-option-complete{padding-top:23px}.section.plans-home{grid-template-columns:.75fr 1.25fr;gap:32px}.plans-summary{gap:18px}.plans-summary-primary{padding:24px}.plans-summary-price .plans-price{max-width:150px}}
-@media(max-width:850px){.plans-options{grid-template-columns:1fr}.plans-option h4{min-height:0}.plans-price-note{min-height:0}.plans-option .button{align-self:flex-start}}
+@media(max-width:1100px) and (min-width:761px){.plans-options{gap:14px}.plans-option{padding:25px 18px}.section.plans-home{grid-template-columns:.75fr 1.25fr;gap:32px}.plans-summary{gap:18px}.plans-summary-primary{padding:24px}.plans-summary-price .plans-price{max-width:150px}}
+@media(max-width:850px){.plans-options{grid-template-columns:1fr;grid-template-areas:"complete" "training" "nutrition"}.plans-option h4{min-height:0}.plans-price-note{min-height:0}}
 @media(max-width:760px){
  .plans-intro{padding:52px var(--space) 32px}.plans-main{padding-bottom:64px}
  .plans-family-heading{grid-template-columns:1fr;gap:22px}
@@ -139,10 +136,9 @@
  .plans-summary-actions{gap:14px}.plans-summary-actions .button{width:100%;justify-content:center}
  .plans-home-includes{gap:8px 14px;font-size:11px}
  .plans-home+.faq{padding-top:40px}
- .plans-option-complete{grid-template-columns:1fr;gap:28px}
  .plans-intro h1{font-size:clamp(52px,12vw,80px)}
  .plans-mark{width:340px;right:-95px;top:30px;opacity:.065}
- .plans-option{padding:26px}.plans-option-complete{padding-top:24px}
+ .plans-option{padding:26px}
  .plans-family-heading p{font-size:14px}
  .plan-comparison{margin-top:52px}.plan-comparison-heading{display:block}.plan-comparison-heading p{margin-top:18px;max-width:none}
  .plan-comparison th,.plan-comparison td{padding:15px 8px;font-size:13px}.plan-comparison thead th:first-child{width:29%}

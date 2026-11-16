@@ -10,39 +10,48 @@ const text = value => value.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
 
 // Owner-approved prices must agree across cards, landing and comparison.
 const rates = [
-  ['personal-complete', '600 €', '/ 3 meses'],
+  ['personal-complete', '199,99 €', '/ mes'],
   ['personal-training', '119,90 €', '/ mes'],
-  ['personal-nutrition', '99,90 €', '/ mes'],
-  ['base-training', '19,90 €', '/ mes'],
-  ['base-nutrition', '24,90 €', '/ mes'],
-  ['base-complete', '39,99 €', '/ mes']
+  ['personal-nutrition', '119,90 €', '/ mes'],
+  ['base-complete', '39,99 €', '/ mes'],
+  ['base-training', '24,90 €', '/ mes'],
+  ['base-nutrition', '24,90 €', '/ mes']
 ];
 const cards = [...html.matchAll(/<article[^>]*data-plan="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
-assert.deepEqual(cards.map(card => card[1]), rates.map(rate => rate[0]), 'Complete coaching leads; individual modalities and Base follow');
+assert.deepEqual(cards.map(card => card[1]), rates.map(rate => rate[0]), 'The combined option leads the reading order in each family');
+for (const family of ['personalizado', 'base']) {
+  const panel = html.match(new RegExp('<section[^>]*id="' + family + '"[^>]*>([\\s\\S]*?)</section>'))[1];
+  const options = panel.match(/<div class="plans-options">([\s\S]*?)<\/article>\s*<\/div>/)[1];
+  assert.equal((options.match(/<article\b/g) || []).length, 3, 'Each family shares one three-card grid');
+  assert.equal((options.match(/plans-option-featured/g) || []).length, 1, 'Only the combined option is highlighted');
+  const featured = options.match(/<article class="plans-option plans-option-featured"[^>]*data-plan="([^"]+)"[^>]*>([\s\S]*?)<\/article>/);
+  assert.ok(featured[1].endsWith('-complete') && featured[2].includes('<a class="button"'), 'The combined option owns the primary action');
+}
 for (const [id, price, period] of rates) {
   const card = cards.find(card => card[1] === id)[2];
   assert.equal(text(card.match(/<p class="plans-price">([\s\S]*?)<\/p>/)[1]), price + ' ' + period);
   assert.ok(card.includes('href="index.html#solicitud"'), 'Options lead to the existing application');
 }
-assert.ok(home.includes('<strong>19,90 €</strong><span>/ mes</span>'), 'Base entry price agrees with its training modality');
+assert.ok(home.includes('<strong>24,90 €</strong><span>/ mes</span>'), 'Base entry price agrees with its training modality');
+assert.ok(html.includes('desde 24,90 €/mes.'), 'The Base alternative agrees with its entry price');
 const cents = new Map(rates.map(([id, price]) => [id, Math.round(Number(price.replace(' €', '').replace(',', '.')) * 100)]));
-for (const [family, months] of [['personal', 3], ['base', 1]]) {
-  const separate = (cents.get(family + '-training') + cents.get(family + '-nutrition')) * months;
+for (const family of ['personal', 'base']) {
+  const separate = cents.get(family + '-training') + cents.get(family + '-nutrition');
   const bundle = cents.get(family + '-complete');
   const percentage = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 }).format((separate - bundle) / separate * 100);
   const reference = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(separate / 100);
   const card = cards.find(card => card[1] === family + '-complete')[2];
   assert.ok(card.includes('Ahorras un ' + percentage + ' %'), 'Savings use current individual prices over the same period');
-  assert.ok(card.includes('Por separado: <s>' + reference + ' €</s> / ' + (months === 3 ? '3 meses' : 'mes')));
+  assert.ok(card.includes('Por separado: <s>' + reference + ' €</s> / mes'));
 }
 const flagship = home.match(/<article class="plans-summary plans-summary-primary">([\s\S]*?)<\/article>/)[1];
-assert.equal(text(flagship.match(/<div class="plans-price">([\s\S]*?)<\/div>/)[1]), '600 € / 3 meses', 'The flagship price belongs to complete coaching, not nutrition alone');
+assert.equal(text(flagship.match(/<div class="plans-price">([\s\S]*?)<\/div>/)[1]), '199,99 € / mes', 'The flagship price belongs to complete coaching, not nutrition alone');
 assert.ok(!home.includes('99,90') && !home.includes('119,90'), 'Individual prices belong in the secondary catalogue section');
 assert.ok(html.indexOf('data-plan="personal-complete"') < html.indexOf('id="individuales"'));
 assert.ok(flagship.includes('planes.html#individuales') && flagship.includes('acompañamiento completo'));
 const comparison = html.match(/<table[\s\S]*?<\/table>/)[0];
 assert.ok(comparison.indexOf('PERSONALIZADO') < comparison.indexOf('BASE'));
-assert.deepEqual([...comparison.matchAll(/<td class="plan-compare-price">([\s\S]*?)<\/td>/g)].map(match => text(match[1])), ['600 € por 3 meses. También 6 meses y 1 año.', '39,99 € al mes', '119,90 € al mes', '19,90 € al mes', '99,90 € al mes', '24,90 € al mes']);
+assert.deepEqual([...comparison.matchAll(/<td class="plan-compare-price">([\s\S]*?)<\/td>/g)].map(match => text(match[1])), ['199,99 € al mes. También 6 meses y 1 año.', '39,99 € al mes', '119,90 € al mes', '24,90 € al mes', '119,90 € al mes', '24,90 € al mes']);
 const individualRows = [...comparison.matchAll(/<tr class="plan-individual">([\s\S]*?)<\/tr>/g)];
 assert.equal(individualRows.length, 3);
 for (const [, row] of individualRows) {
@@ -51,6 +60,8 @@ for (const [, row] of individualRows) {
 }
 assert.ok(comparison.includes('Guías educativas y ejemplos') && comparison.includes('Programa estructurado en PDF'));
 assert.ok(html.includes('sin dieta individualizada') && html.includes('no implica respuesta inmediata'));
+assert.ok(html.includes('<dt>Mensual</dt><dd><strong>199,99 € al mes.</strong>'), 'Complete coaching can be purchased monthly');
+assert.ok(!/\/ 3 meses|por 3 meses|<dt>3 meses<\/dt>/.test(home + html), 'The monthly offer replaces the quarterly package');
 for (const payment of ['1.150 € en un pago', '1.200 € en total', '600 € (primer y tercer mes)', 'tres cuotas mensuales de 400 €', '2.000 € en un pago', '2.100 € en total', '1.050 € (primer y tercer mes)', 'cuatro cuotas mensuales de 525 €']) assert.ok(html.includes(payment), payment);
 
 const support = read('support.html');
@@ -64,6 +75,7 @@ assert.ok(!html.match(/<section[^>]+id="personalizado"[^>]*>/)[0].includes('hidd
 assert.ok(html.includes('<noscript><style>#base[hidden]{display:block!important;'), 'Both services readable without JavaScript');
 assert.ok(html.includes('data-plan-choices hidden'), 'Hide inactive controls before JavaScript');
 const faq = home.match(/<details><summary>¿Cuánto cuesta EXOM[\s\S]*?<\/details>/)[0];
+assert.ok(faq.includes('199,99 € al mes'), 'The price FAQ agrees with the monthly offer');
 assert.ok(faq.includes('href="planes.html"') && text(faq).length < 430, 'Short FAQ links to full catalogue');
 const faqSection = home.slice(home.indexOf('<div class="faq-list">'), home.indexOf('<section class="section application"'));
 const questions = [...faqSection.matchAll(/<details[^>]*>[\s\S]*?<\/details>/g)].map(match => match[0]);
