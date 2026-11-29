@@ -1,13 +1,10 @@
 .codegraph/
 .codex-remote-attachments/
-REDESIGN/checkpoints/
-REDESIGN/video/
-REDESIGN/assets/media/videos/
-REDESIGN/prototype-v2/
-REDESIGN/prototype-v3/
+REDESIGN/
 **/*-checks.cjs
 **/checks.cjs
 **/*.md
 dist/
 .release-manifest.json
 exom-base-pdfs/
+fixtures/historical/
