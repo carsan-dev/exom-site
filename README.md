@@ -2,7 +2,7 @@
 
 Public site prepared locally for `https://www.exommethod.com` (the apex domain redirects to www).
 
-The approved V4 sources remain in `REDESIGN/prototype-v4/`. A dependency-free Node.js 24 build produces the public-only `dist/` directory. Existing root HTML and earlier prototypes are preserved, but are not part of the new static output.
+The approved V4 sources live at the repository root: the eight pages with their CSS/JS, `assets/`, the build, the local servers and the checks. A dependency-free Node.js 24 build produces the public-only `dist/` directory. `REDESIGN/` is a historical archive (earlier prototypes, the previous site in `REDESIGN/legacy-v1/` and raw media originals); the build, preview and deployment never read it, and `.vercelignore` excludes it. Only the offline media generators and the checks that compare against history or raw originals read from it.
 
 ```text
 npm run build
@@ -29,4 +29,4 @@ Deployment configuration: Vercel project `exom-site`, repository root, Node.js 2
 
 The repository includes regression fixtures used by the tests; they are not public assets. Historical raw media and working files not required by the build or tests remain local. Only `dist/` is published as static content.
 
-See [release preparation and remaining checks](REDESIGN/prototype-v4/release.README.md) and [form operation and deferred items](REDESIGN/prototype-v4/form-launch.README.md). Do not edit generated files in `dist/`; the build refuses to overwrite manual or unowned files.
+See [release preparation and remaining checks](docs/site/release.README.md) and [form operation and deferred items](docs/site/form-launch.README.md). Do not edit generated files in `dist/`; the build refuses to overwrite manual or unowned files.
