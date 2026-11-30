@@ -50,7 +50,7 @@ async function check() {
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|document\.cookie/.test(source));
   assert.ok(!/pin:|wheel|touchmove|requestAnimationFrame|setInterval/.test(source), 'No scroll hijack, pin or permanent animation loop');
   assert.ok(css.includes('prefers-reduced-motion') && source.includes('context?.revert()'));
-  const external = new Set(['https://apps.apple.com/app/6763056692', 'https://play.google.com/apps/testing/com.exommethod.exom', 'https://github.com/carsan-dev', 'https://csroman-dev.vercel.app/']);
+  const external = new Set(['https://apps.apple.com/app/6763056692', 'https://play.google.com/store/apps/details?id=com.exommethod.exom', 'https://github.com/carsan-dev', 'https://csroman-dev.vercel.app/']);
   assert.ok(html.includes('href="support.html">¿Necesitas ayuda para entrar?'), 'Help stays inside V4');
   for (const match of html.matchAll(/(?:src|href|poster)="([^"]+)"/g)) {
     if (/^https:/.test(match[1])) {
